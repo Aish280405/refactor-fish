@@ -148,27 +148,27 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - **Property 18: Extract_Function name uniqueness**
     - **Validates: Requirements 8.4**
 
-- [ ] 9. Assemble the Deterministic Move Generator
+- [x] 9. Assemble the Deterministic Move Generator
   - [x] 9.1 Implement `DeterministicMoveGenerator`
     - Concatenate sub-generators in catalog order (Remove_Unused, Inline_Variable, Guard_Clause, Simplify_Boolean, Extract_Function), each in source order by node start position
     - Ensure every `apply` goes through the AST Editor `safeApply` wrapper
     - _Requirements: 12.1, 12.2, 12.5_
 
-  - [~] 9.2 Write property test for double-apply stability
+  - [x] 9.2 Write property test for double-apply stability
     - **Property 26: Deterministic_Move double-apply stability**
     - At least 100 generated Positions per Move kind
     - **Validates: Requirements 12.1, 12.3, 24.1**
 
-  - [~] 9.3 Write property test for generator order stability
+  - [x] 9.3 Write property test for generator order stability
     - **Property 27: Move_Generator order stability**
     - Invoke at least 100 times per Position
     - **Validates: Requirements 12.2**
 
-  - [~] 9.4 Write property test for comment preservation
+  - [x] 9.4 Write property test for comment preservation
     - **Property 28: Comment preservation across Moves**
     - **Validates: Requirements 12.4**
 
-  - [~] 9.5 Write property test for failed apply leaving the Position unchanged
+  - [x] 9.5 Write property test for failed apply leaving the Position unchanged
     - **Property 29: Failed apply never mutates the input Position**
     - **Validates: Requirements 4.5, 8.6, 12.5**
 
@@ -182,7 +182,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - Sum each Metric across all functions
     - _Requirements: 13.1, 13.4, 13.5, 13.6, 13.7, 13.8_
 
-  - [~] 11.2 Implement scoring, Line scoring, and not-evaluable handling
+  - [x] 11.2 Implement scoring, Line scoring, and not-evaluable handling
     - Export `EVALUATOR_BASELINE`, `WEIGHTS`, `MOVE_PENALTY` constants from one module
     - `evaluate` returns `{ notEvaluable: true }` for Positions that have not passed tests; `scoreOfLine(score, n)` returns `score - n * MOVE_PENALTY`
     - Add a short section to the package README stating the weights, baseline, and Move_Penalty
@@ -309,7 +309,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - No provider means zero requests; request payload contains only Target_File content; provider error and 30 s timeout fall back to deterministic moves and are recorded; failing-test LLM move gets a "tests failed" discard entry
     - _Requirements: 9.4, 9.5, 9.6, 9.7_
 
-- [ ] 16. Implement the Beam Search
+- [~] 16. Implement the Beam Search
   - [~] 16.1 Implement `BeamSearch`
     - Root at depth 0 as the initial empty best Line; expand only kept Positions with at least one Legal_Move; keep top Beam_Width by raw score; defaults Search_Depth 4 and Beam_Width 3
     - Best_Line selection across all Lines of length 0..depth by score after Move_Penalty, ties by fewest Moves then earliest found; empty Best_Line when nothing strictly beats the root
@@ -427,11 +427,11 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - **Property 1: Extension validation**
     - **Validates: Requirements 1.4**
 
-  - [~] 21.3 Write property test for parse-error location reporting
+  - [x] 21.3 Write property test for parse-error location reporting
     - **Property 2: Parse-error location reporting**
     - **Validates: Requirements 1.5**
 
-  - [~] 21.4 Write property test for depth-option validation
+  - [x] 21.4 Write property test for depth-option validation
     - **Property 40: Depth-option validation**
     - **Validates: Requirements 14.4, 14.5**
 
@@ -473,10 +473,6 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
   - [~] 23.2 Generate and commit the bundled Recording
     - Add a script that runs the Engine on the sample file with default settings and writes `sample-project/recording.json`; the Recording must parse, have a Best_Line of at least 3 Moves, and include at least one Blunder with test name and message; wire it into the Replay Demo assets
     - _Requirements: 23.5, 23.6, 22.1_
-
-  - [~] 23.3 Write smoke tests for the Sample Project
-    - Tests pass on the unmodified file; each Deterministic_Move yields a candidate; the bundled Recording parses with Best_Line of at least 3 Moves and at least one Blunder; analysis finishes in 120 s or less
-    - _Requirements: 23.2, 23.3, 23.4, 23.5, 23.6_
 
 - [ ] 24. Implement the MCP server (stretch goal)
   - [~] 24.1 Implement the `find_best_refactoring_line` tool
