@@ -188,7 +188,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - Add a short section to the package README stating the weights, baseline, and Move_Penalty
     - _Requirements: 13.2, 13.3, 13.9, 13.10_
 
-  - [~] 11.3 Write property test for per-function metrics and nesting exclusion
+  - [x] 11.3 Write property test for per-function metrics and nesting exclusion
     - **Property 30: Metrics per-function computation and nesting exclusion**
     - **Validates: Requirements 13.1**
 
@@ -196,19 +196,19 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - **Property 31: Score is a fixed, monotonic affine function of Metrics**
     - **Validates: Requirements 13.2**
 
-  - [~] 11.5 Write property test for cyclomatic complexity
+  - [x] 11.5 Write property test for cyclomatic complexity
     - **Property 32: Cyclomatic complexity formula correctness**
     - **Validates: Requirements 13.4**
 
-  - [~] 11.6 Write property test for maximum nesting depth
+  - [x] 11.6 Write property test for maximum nesting depth
     - **Property 33: Maximum nesting depth formula correctness**
     - **Validates: Requirements 13.5**
 
-  - [~] 11.7 Write property test for function length
+  - [x] 11.7 Write property test for function length
     - **Property 34: Function length formula correctness**
     - **Validates: Requirements 13.6**
 
-  - [~] 11.8 Write property test for duplicated code
+  - [x] 11.8 Write property test for duplicated code
     - **Property 35: Duplicated code formula correctness**
     - **Validates: Requirements 13.7**
 
