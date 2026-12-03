@@ -212,7 +212,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - **Property 35: Duplicated code formula correctness**
     - **Validates: Requirements 13.7**
 
-  - [~] 11.9 Write property test for unused code count
+  - [x] 11.9 Write property test for unused code count
     - **Property 36: Unused code count matches declaration classification**
     - **Validates: Requirements 13.8**
 
