@@ -340,7 +340,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - Continue to Search after coverage warnings without confirmation
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.1, 3.6_
 
-  - [~] 17.2 Implement `Engine.analyze` and Recording assembly
+  - [x] 17.2 Implement `Engine.analyze` and Recording assembly
     - Wire generator, `CandidateEvaluator`, `BeamSearch`, Annotator, per-run `TestCache`, discard log, LLM failure entries
     - Build a complete `Recording` (all Requirement 16.1 fields, including `sourceBefore`/`sourceAfter` per Best_Line Move, blunders, coverage, settings, progress events)
     - Perform all search work in memory or temp copies; no writes to user files
