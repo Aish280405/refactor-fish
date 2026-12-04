@@ -271,29 +271,29 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - A run over 60 s is killed and classified `timeout`; a missing dependency yields `error`; zero tests collected yields `error`; temp directory removed after failure
     - _Requirements: 10.5, 10.7, 10.8, 2.7_
 
-- [ ] 14. Implement the candidate legality pipeline
+- [x] 14. Implement the candidate legality pipeline
   - [x] 14.1 Implement `CandidateEvaluator`
     - Per depth: compute Content_Hash, drop same-depth duplicates (keep first in stable order), check cache, otherwise run the Test_Runner and store the result
     - Classify `Legal_Move` iff outcome is `passed` with at least 1 test; otherwise Blunder (`??`) with failing tests or reason `"timeout"` / `"test execution error"`; Score only Legal_Moves via the Evaluator
     - Use one code path for deterministic and LLM candidates
     - _Requirements: 9.2, 9.6, 10.1, 10.2, 10.3, 10.4, 10.7, 10.8, 11.1, 11.2, 11.3, 11.4, 11.6, 13.3_
 
-  - [~] 14.2 Write property test for TestOutcome classification
+  - [x] 14.2 Write property test for TestOutcome classification
     - **Property 22: TestOutcome classification**
     - **Validates: Requirements 10.1, 10.2, 10.3, 10.4, 10.8**
 
-  - [~] 14.3 Write property test for Test_Cache correctness
+  - [x] 14.3 Write property test for Test_Cache correctness
     - **Property 25: Test_Cache correctness**
     - **Validates: Requirements 11.2, 11.3, 11.4, 11.6**
 
-- [ ] 15. Implement LLM-suggested moves
+- [x] 15. Implement LLM-suggested moves
   - [x] 15.1 Implement `LLMProvider` interface and `LLMMoveGenerator`
     - One request per expansion for at most 5 proposals, 30 s timeout, no retry; payload contains only the current Position's source text
     - Discard unparseable proposals and empty or no-op proposals with discard-log entries; on provider error or timeout, return no LLM candidates and record the Position and failure kind
     - With no provider configured, send no requests
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.7, 9.8_
 
-  - [~] 15.2 Write property test for LLM pipeline parity
+  - [x] 15.2 Write property test for LLM pipeline parity
     - **Property 19: LLM candidate pipeline parity**
     - **Validates: Requirements 9.2**
 
