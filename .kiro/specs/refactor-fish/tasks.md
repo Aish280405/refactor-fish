@@ -329,12 +329,12 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - At least 20 generated analyses
     - **Validates: Requirements 14.8, 24.2**
 
-  - [~] 16.5 Write property test for progress event emission
+  - [x] 16.5 Write property test for progress event emission
     - **Property 43: Progress event emission correctness**
     - **Validates: Requirements 14.9**
 
 - [ ] 17. Implement the Engine
-  - [~] 17.1 Implement `Engine.runPreflight`
+  - [x] 17.1 Implement `Engine.runPreflight`
     - Locate Relevant_Test_File; run tests on the original Position; measure coverage; return `no-tests`, `tests-failed` (with failing test names), `tests-unrunnable`, or `ok`
     - Provide shared message formatters for the CLI and Web UI
     - Continue to Search after coverage warnings without confirmation
