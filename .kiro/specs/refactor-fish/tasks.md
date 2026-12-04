@@ -175,7 +175,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
 - [~] 10. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 11. Implement the Evaluator
+- [x] 11. Implement the Evaluator
   - [x] 11.1 Implement metric computation
     - Per function (including nested functions, methods, arrow functions), excluding bodies of nested functions: cyclomatic complexity, max nesting depth, function length (inclusive line span)
     - Whole-file duplicated code (blocks of at least 3 whitespace-normalized identical statements, count statements in every occurrence after the first) and unused code (reuse the Task 4.1 classifier)
@@ -192,7 +192,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - **Property 30: Metrics per-function computation and nesting exclusion**
     - **Validates: Requirements 13.1**
 
-  - [~] 11.4 Write property test for score monotonicity
+  - [x] 11.4 Write property test for score monotonicity
     - **Property 31: Score is a fixed, monotonic affine function of Metrics**
     - **Validates: Requirements 13.2**
 
@@ -216,11 +216,11 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - **Property 36: Unused code count matches declaration classification**
     - **Validates: Requirements 13.8**
 
-  - [~] 11.10 Write property test for Line score arithmetic
+  - [x] 11.10 Write property test for Line score arithmetic
     - **Property 37: Line score arithmetic**
     - **Validates: Requirements 13.9**
 
-  - [~] 11.11 Write property test for evaluation determinism
+  - [x] 11.11 Write property test for evaluation determinism
     - **Property 38: Evaluation determinism**
     - **Validates: Requirements 13.10**
 
@@ -272,7 +272,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - _Requirements: 10.5, 10.7, 10.8, 2.7_
 
 - [ ] 14. Implement the candidate legality pipeline
-  - [~] 14.1 Implement `CandidateEvaluator`
+  - [x] 14.1 Implement `CandidateEvaluator`
     - Per depth: compute Content_Hash, drop same-depth duplicates (keep first in stable order), check cache, otherwise run the Test_Runner and store the result
     - Classify `Legal_Move` iff outcome is `passed` with at least 1 test; otherwise Blunder (`??`) with failing tests or reason `"timeout"` / `"test execution error"`; Score only Legal_Moves via the Evaluator
     - Use one code path for deterministic and LLM candidates
@@ -309,22 +309,22 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - No provider means zero requests; request payload contains only Target_File content; provider error and 30 s timeout fall back to deterministic moves and are recorded; failing-test LLM move gets a "tests failed" discard entry
     - _Requirements: 9.4, 9.5, 9.6, 9.7_
 
-- [~] 16. Implement the Beam Search
-  - [~] 16.1 Implement `BeamSearch`
+- [ ] 16. Implement the Beam Search
+  - [x] 16.1 Implement `BeamSearch`
     - Root at depth 0 as the initial empty best Line; expand only kept Positions with at least one Legal_Move; keep top Beam_Width by raw score; defaults Search_Depth 4 and Beam_Width 3
     - Best_Line selection across all Lines of length 0..depth by score after Move_Penalty, ties by fewest Moves then earliest found; empty Best_Line when nothing strictly beats the root
     - Emit a progress event whenever a Position's penalized score strictly exceeds all previous ones, never for the root
     - _Requirements: 14.1, 14.2, 14.3, 14.6, 14.7, 14.8, 14.9_
 
-  - [~] 16.2 Write property test for beam selection
+  - [-] 16.2 Write property test for beam selection
     - **Property 39: Beam selection correctness**
     - **Validates: Requirements 14.2**
 
-  - [~] 16.3 Write property test for Best_Line selection
+  - [-] 16.3 Write property test for Best_Line selection
     - **Property 41: Best_Line selection correctness**
     - **Validates: Requirements 14.6, 14.7**
 
-  - [~] 16.4 Write property test for non-regression
+  - [-] 16.4 Write property test for non-regression
     - **Property 42: Non-regression of the Best_Line**
     - At least 20 generated analyses
     - **Validates: Requirements 14.8, 24.2**
