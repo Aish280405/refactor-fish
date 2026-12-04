@@ -309,22 +309,22 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - No provider means zero requests; request payload contains only Target_File content; provider error and 30 s timeout fall back to deterministic moves and are recorded; failing-test LLM move gets a "tests failed" discard entry
     - _Requirements: 9.4, 9.5, 9.6, 9.7_
 
-- [ ] 16. Implement the Beam Search
+- [x] 16. Implement the Beam Search
   - [x] 16.1 Implement `BeamSearch`
     - Root at depth 0 as the initial empty best Line; expand only kept Positions with at least one Legal_Move; keep top Beam_Width by raw score; defaults Search_Depth 4 and Beam_Width 3
     - Best_Line selection across all Lines of length 0..depth by score after Move_Penalty, ties by fewest Moves then earliest found; empty Best_Line when nothing strictly beats the root
     - Emit a progress event whenever a Position's penalized score strictly exceeds all previous ones, never for the root
     - _Requirements: 14.1, 14.2, 14.3, 14.6, 14.7, 14.8, 14.9_
 
-  - [-] 16.2 Write property test for beam selection
+  - [x] 16.2 Write property test for beam selection
     - **Property 39: Beam selection correctness**
     - **Validates: Requirements 14.2**
 
-  - [-] 16.3 Write property test for Best_Line selection
+  - [x] 16.3 Write property test for Best_Line selection
     - **Property 41: Best_Line selection correctness**
     - **Validates: Requirements 14.6, 14.7**
 
-  - [-] 16.4 Write property test for non-regression
+  - [x] 16.4 Write property test for non-regression
     - **Property 42: Non-regression of the Best_Line**
     - At least 20 generated analyses
     - **Validates: Requirements 14.8, 24.2**
@@ -465,12 +465,12 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - Fake timers for 500 ms, 200 ms, 3 s, and 5 s windows; empty Best_Line messaging; "no moves broke tests"; disconnect behavior; replay load failure versus parse failure; replay restart; identical rendered values for the same Recording in both apps
     - _Requirements: 16.3, 17.5, 17.6, 18.8, 20.4, 22.2, 22.4, 22.6, 22.7_
 
-- [ ] 23. Create the Sample Project and bundled Recording
+- [~] 23. Create the Sample Project and bundled Recording
   - [x] 23.1 Create the sample messy project
     - `sample-project/` with a 50–300 line messy TypeScript Target_File containing at least one opportunity for each of the five Deterministic_Moves and at least one opportunity whose result breaks a test, plus a Vitest file where all tests  pass with zero skipped
     - _Requirements: 23.1, 23.2, 23.3, 23.4_
 
-  - [~] 23.2 Generate and commit the bundled Recording
+  - [x] 23.2 Generate and commit the bundled Recording
     - Add a script that runs the Engine on the sample file with default settings and writes `sample-project/recording.json`; the Recording must parse, have a Best_Line of at least 3 Moves, and include at least one Blunder with test name and message; wire it into the Replay Demo assets
     - _Requirements: 23.5, 23.6, 22.1_
 
