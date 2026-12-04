@@ -5,3 +5,4 @@ export * from "./diff.js";
 export * from "./metrics.js";
 export * from "./blunders.js";
 export * from "./move-list.js";
+export * from "./components/index.js";
