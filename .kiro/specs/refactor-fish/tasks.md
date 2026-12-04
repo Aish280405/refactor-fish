@@ -440,7 +440,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - Select a free port when the default is in use; open the default browser and print the URL; on browser failure print the URL with a notice and keep running
     - _Requirements: 1.1, 1.2, 1.6, 1.7, 17.1, 17.4, 21.6_
 
-  - [~] 21.6 Wire the CLI end to end
+  - [x] 21.6 Wire the CLI end to end
     - Run preflight and print the shared messages (needs tests, failing tests, unrunnable, coverage warning or unknown) and exit non-zero as required; start server and `Engine.analyze`; stream events; handle apply and reject (end session within 1 s)
     - Start the Engine and Web UI within 10 s of the command
     - _Requirements: 1.1, 2.2, 2.3, 2.5, 2.6, 2.7, 3.2, 3.3, 3.4, 3.5, 21.2, 21.3, 21.4_
@@ -450,12 +450,12 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - _Requirements: 1.3, 1.4, 1.6, 1.7, 1.8, 2.2, 2.3, 14.5_
 
 - [ ] 22. Implement the Web UI and Replay Demo
-  - [~] 22.1 Build the live Web UI app
+  - [x] 22.1 Build the live Web UI app
     - React app consuming `ui-core`: Eval_Bar (update within 500 ms), move list, depth and positions-tested display, diff viewer with navigation, metrics panel, Blunder log, coverage warning, no-tests and failing-test messages, apply controls ("Apply best line", "Apply up to selected move", "Reject") with result display (path and move count), disconnect message within 5 s retaining last values
     - Select the first Move on load; show "no improvement found" and disabled controls for an empty Best_Line
     - _Requirements: 2.3, 2.6, 3.2, 3.4, 16.3, 17.1, 17.2, 17.4, 17.5, 17.6, 18.1, 18.2, 18.8, 19.1, 19.2, 20.1, 21.6_
 
-  - [~] 22.2 Build the static Replay Demo
+  - [x] 22.2 Build the static Replay Demo
     - Reuse the same `ui-core` components; load the bundled Recording, parse with `RecordingParser`, start playback of `progressEvents` within 3 s in recorded order
     - Disable all apply controls and show an always-visible "recorded replay" label; on load or parse failure show which one within 5 s and do not start playback; at the end keep final state and offer a restart control
     - No backend, test runner, or LLM; no network requests except own static assets and the Recording
@@ -474,16 +474,16 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - Add a script that runs the Engine on the sample file with default settings and writes `sample-project/recording.json`; the Recording must parse, have a Best_Line of at least 3 Moves, and include at least one Blunder with test name and message; wire it into the Replay Demo assets
     - _Requirements: 23.5, 23.6, 22.1_
 
-- [ ] 24. Implement the MCP server (stretch goal)
-  - [~] 24.1 Implement the `find_best_refactoring_line` tool
+- [x] 24. Implement the MCP server (stretch goal)
+  - [x] 24.1 Implement the `find_best_refactoring_line` tool
     - One required `path` input; validate existence and `.ts`/`.tsx` before starting the Engine and return an error naming the path and reason; return Best_Line moves with annotations plus original and final Metrics; empty Best_Line with identical Metrics is not an error; forward Engine errors with no partial Best_Line; never write to project files
     - _Requirements: 25.1, 25.2, 25.3, 25.4, 25.5, 25.6_
 
-  - [~] 24.2 Write property test for invalid path rejection
+  - [x] 24.2 Write property test for invalid path rejection
     - **Property 61: MCP invalid-path rejection**
     - **Validates: Requirements 25.5**
 
-  - [~] 24.3 Write unit tests for MCP wiring
+  - [x] 24.3 Write unit tests for MCP wiring
     - Tool schema, success result shape, no-improvement result, Engine error pass-through, byte-identical files after invocation
     - _Requirements: 25.1, 25.2, 25.3, 25.4, 25.6_
 
