@@ -4,11 +4,16 @@
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "refactor-fish-mcp": "dist/bin.js"
+  },
   "scripts": {
     "build": "tsc -b"
   },
   "dependencies": {
-    "@refactor-fish/engine": "0.1.0"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@refactor-fish/engine": "0.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "vitest": "^5.1.1"
