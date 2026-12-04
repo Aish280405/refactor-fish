@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Configurable asset path for the bundled Recording (produced by task 23.2). -->
+    <meta name="recording-url" content="./recording.json" />
+    <title>Refactor Fish — Replay Demo</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; }
+      .replay-header { position: sticky; top: 0; z-index: 10; background: #fff8e1; border-bottom: 1px solid #e0c060; padding: 8px 16px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+      .replay-label { font-weight: 700; }
+      .replay-body { padding: 16px; display: grid; gap: 12px; }
+      .eval-track { width: 24px; height: 160px; background: #ddd; position: relative; display: inline-block; }
+      .eval-fill { position: absolute; bottom: 0; width: 100%; background: #2e7d32; }
+      .diff-added { background: #e6ffed; }
+      .diff-removed { background: #ffeef0; }
+      pre { font-family: ui-monospace, monospace; margin: 0; }
+      .error { color: #b71c1c; font-weight: 600; }
+      li[aria-current="true"] { font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/replay/main.ts"></script>
+  </body>
+</html>
