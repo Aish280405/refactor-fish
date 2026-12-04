@@ -4,6 +4,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import {
   applyChanges,
+  rejectApply,
   type ApplyResult,
   type ApplySelection,
   type ProgressEvent,
@@ -35,6 +36,10 @@ export interface WebServerOptions {
   openBrowser?: (url: string) => Promise<void> | void;
   /** Receives the URL line and any notices (CLI passes stdout). */
   log?: (line: string) => void;
+  /** Called after the response to a successful apply has been sent (Requirement 21.2, 21.3). */
+  onApplied?: (result: Extract<ApplyResult, { kind: "applied" }>) => void;
+  /** Called after the response to POST /api/reject has been sent (Requirement 21.4). */
+  onRejected?: () => void;
 }
 
 export interface WebServerHandle {
@@ -148,12 +153,21 @@ export async function startWebServer(options: WebServerOptions): Promise<WebServ
         relevantTestFile: options.apply.relevantTestFile,
         testRunner: options.apply.testRunner,
       });
+      if (result.kind === "applied") {
+        res.once("finish", () => options.onApplied?.(result));
+      }
       res.json(result);
     } catch (e) {
       res.status(500).json({ error: e instanceof Error ? e.message : String(e) });
     } finally {
       applying = false;
     }
+  });
+
+  // Requirement 21.4: Reject never touches the file; it only ends the session.
+  app.post("/api/reject", (_req, res) => {
+    res.once("finish", () => options.onRejected?.());
+    res.json(rejectApply());
   });
 
   if (existsSync(options.staticDir)) {
