@@ -333,7 +333,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - **Property 43: Progress event emission correctness**
     - **Validates: Requirements 14.9**
 
-- [ ] 17. Implement the Engine
+- [x] 17. Implement the Engine
   - [x] 17.1 Implement `Engine.runPreflight`
     - Locate Relevant_Test_File; run tests on the original Position; measure coverage; return `no-tests`, `tests-failed` (with failing test names), `tests-unrunnable`, or `ok`
     - Provide shared message formatters for the CLI and Web UI
@@ -346,20 +346,20 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - Perform all search work in memory or temp copies; no writes to user files
     - _Requirements: 9.4, 11.5, 14.1, 14.6, 15.7, 16.1, 16.2, 21.1_
 
-  - [~] 17.3 Write property test for failing-test reporting fidelity
+  - [x] 17.3 Write property test for failing-test reporting fidelity
     - **Property 3: Failing-test reporting fidelity**
     - **Validates: Requirements 2.5, 2.6**
 
-  - [~] 17.4 Write property test for the accepted-moves-pass invariant
+  - [x] 17.4 Write property test for the accepted-moves-pass invariant
     - **Property 24: Accepted-moves-pass invariant**
     - At least 20 generated analyses
     - **Validates: Requirements 10.9, 24.4**
 
-  - [~] 17.5 Write property test for no writes outside the temp area
+  - [x] 17.5 Write property test for no writes outside the temp area
     - **Property 57: No writes outside the designated temp area during Search**
     - **Validates: Requirements 21.1, 25.3**
 
-  - [~] 17.6 Write unit tests for preflight and Recording completeness
+  - [x] 17.6 Write unit tests for preflight and Recording completeness
     - No tests, failing original tests, unrunnable tests; a real small analysis yields a Recording with every Requirement 16.1 field; two Engines have independent caches
     - _Requirements: 2.2, 2.5, 2.7, 11.5, 16.1_
 
@@ -435,7 +435,7 @@ The plan builds bottom-up: shared types and the AST editor, then each Determinis
     - **Property 40: Depth-option validation**
     - **Validates: Requirements 14.4, 14.5**
 
-  - [~] 21.5 Implement the Web UI server
+  - [x] 21.5 Implement the Web UI server
     - Express + `ws` server: serve static Web UI bundle, `GET /api/recording`, `WS /ws` (progress events, depth, positions tested, final Recording), `POST /api/apply`
     - Select a free port when the default is in use; open the default browser and print the URL; on browser failure print the URL with a notice and keep running
     - _Requirements: 1.1, 1.2, 1.6, 1.7, 17.1, 17.4, 21.6_
